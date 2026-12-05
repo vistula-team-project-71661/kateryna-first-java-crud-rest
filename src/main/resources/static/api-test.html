@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>REST API test page - First Java CRUD REST</title>
+	<style>
+		:root {
+			--line: #d7dce3;
+			--ink: #1b2430;
+			--muted: #5b6673;
+			--ok: #1b7f4b;
+			--err: #b3261e;
+			--bg: #f5f7fa;
+		}
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			padding: 16px;
+			font: 16px/1.5 system-ui, "Segoe UI", Arial, sans-serif;
+			color: var(--ink);
+			background: var(--bg);
+		}
+		h1 { font-size: 22px; margin: 0 0 4px; }
+		p.lead { color: var(--muted); margin: 0 0 20px; }
+		.card {
+			background: #fff;
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			padding: 14px;
+			margin-bottom: 14px;
+		}
+		.card h2 { font-size: 15px; margin: 0 0 10px; font-family: ui-monospace, Consolas, monospace; }
+		.method {
+			display: inline-block;
+			min-width: 62px;
+			text-align: center;
+			padding: 2px 8px;
+			margin-right: 8px;
+			border-radius: 5px;
+			font-size: 12px;
+			font-weight: 700;
+			color: #fff;
+			background: #2d6cdf;
+		}
+		.method.post { background: #1b7f4b; }
+		.method.put { background: #b57200; }
+		.method.delete { background: #b3261e; }
+		.row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+		input {
+			flex: 1 1 150px;
+			min-width: 0;
+			padding: 8px 10px;
+			border: 1px solid var(--line);
+			border-radius: 6px;
+			font: inherit;
+		}
+		button {
+			padding: 8px 16px;
+			border: 0;
+			border-radius: 6px;
+			background: var(--ink);
+			color: #fff;
+			font: inherit;
+			cursor: pointer;
+		}
+		button:hover { background: #2d3b4d; }
+		pre {
+			margin: 0;
+			padding: 10px;
+			background: #0f1720;
+			color: #e6edf3;
+			border-radius: 6px;
+			font: 13px/1.45 ui-monospace, Consolas, monospace;
+			white-space: pre-wrap;
+			word-break: break-word;
+			min-height: 22px;
+		}
+		.status { font-weight: 700; }
+		.status.ok { color: #6ee7a8; }
+		.status.err { color: #ff9c92; }
+		@media (min-width: 820px) {
+			body { max-width: 820px; margin: 0 auto; padding: 32px 16px; }
+		}
+	</style>
+</head>
+<body>
+	<h1>REST API test page</h1>
+	<p class="lead">
+		Sends real requests to the API of this application and shows the HTTP status
+		code and the JSON answer. The graphical interface is at
+		<a href="/">http://localhost:8080/</a>.
+	</p>
+
+	<div class="card">
+		<h2><span class="method">GET</span>/api/customers</h2>
+		<div class="row"><button data-call="all">Send request</button></div>
+		<pre id="out-all"></pre>
+	</div>
+
+	<div class="card">
+		<h2><span class="method">GET</span>/api/customers/{id}</h2>
+		<div class="row">
+			<input id="get-id" value="1" placeholder="id">
+			<button data-call="byId">Send request</button>
+		</div>
+		<pre id="out-byId"></pre>
+	</div>
+
+	<div class="card">
+		<h2><span class="method">GET</span>/api/customers?name=...</h2>
+		<div class="row">
+			<input id="filter-name" value="Bauer" placeholder="name">
+			<button data-call="filter">Send request</button>
+		</div>
+		<pre id="out-filter"></pre>
+	</div>
+
+	<div class="card">
+		<h2><span class="method post">POST</span>/api/customers</h2>
+		<div class="row">
+			<input id="post-first" value="Grace" placeholder="first name">
+			<input id="post-last" value="Hopper" placeholder="last name">
+			<input id="post-email" value="grace.hopper@example.com" placeholder="email">
+		</div>
+		<div class="row"><button data-call="create">Send request</button></div>
+		<pre id="out-create"></pre>
+	</div>
+
+	<div class="card">
+		<h2><span class="method put">PUT</span>/api/customers/{id}</h2>
+		<div class="row">
+			<input id="put-id" value="1" placeholder="id">
+			<input id="put-first" value="Jack" placeholder="first name">
+			<input id="put-last" value="Bauer" placeholder="last name">
+			<input id="put-email" value="jack.bauer@ctu.gov" placeholder="email">
+		</div>
+		<div class="row"><button data-call="update">Send request</button></div>
+		<pre id="out-update"></pre>
+	</div>
+
+	<div class="card">
+		<h2><span class="method delete">DELETE</span>/api/customers/{id}</h2>
+		<div class="row">
+			<input id="delete-id" value="5" placeholder="id">
+			<button data-call="remove">Send request</button>
+		</div>
+		<pre id="out-remove"></pre>
+	</div>
+
+	<div class="card">
+		<h2><span class="method">GET</span>/api/info</h2>
+		<div class="row"><button data-call="info">Send request</button></div>
+		<pre id="out-info"></pre>
+	</div>
+
+	<div class="card">
+		<h2><span class="method">GET</span>/api/customers/statistics</h2>
+		<div class="row"><button data-call="statistics">Send request</button></div>
+		<pre id="out-statistics"></pre>
+	</div>
+
+	<div class="card">
+		<h2><span class="method">GET</span>/api/customers/999 &mdash; error answer</h2>
+		<div class="row"><button data-call="missing">Send request</button></div>
+		<pre id="out-missing"></pre>
+	</div>
+
+	<div class="card">
+		<h2><span class="method post">POST</span>/api/customers &mdash; invalid data</h2>
+		<div class="row"><button data-call="invalid">Send request</button></div>
+		<pre id="out-invalid"></pre>
+	</div>
+
+	<script>
+		var value = function (id) {
+			return document.getElementById(id).value.trim();
+		};
+
+		var requests = {
+			all: function () {
+				return { method: 'GET', url: '/api/customers' };
+			},
+			byId: function () {
+				return { method: 'GET', url: '/api/customers/' + value('get-id') };
+			},
+			filter: function () {
+				return { method: 'GET', url: '/api/customers?name=' + encodeURIComponent(value('filter-name')) };
+			},
+			create: function () {
+				return {
+					method: 'POST',
+					url: '/api/customers',
+					body: { firstName: value('post-first'), lastName: value('post-last'), email: value('post-email') }
+				};
+			},
+			update: function () {
+				return {
+					method: 'PUT',
+					url: '/api/customers/' + value('put-id'),
+					body: { firstName: value('put-first'), lastName: value('put-last'), email: value('put-email') }
+				};
+			},
+			remove: function () {
+				return { method: 'DELETE', url: '/api/customers/' + value('delete-id') };
+			},
+			info: function () {
+				return { method: 'GET', url: '/api/info' };
+			},
+			statistics: function () {
+				return { method: 'GET', url: '/api/customers/statistics' };
+			},
+			missing: function () {
+				return { method: 'GET', url: '/api/customers/999' };
+			},
+			invalid: function () {
+				return {
+					method: 'POST',
+					url: '/api/customers',
+					body: { firstName: '', lastName: 'Hopper', email: 'not-an-email' }
+				};
+			}
+		};
+
+		function send(name) {
+			var request = requests[name]();
+			var output = document.getElementById('out-' + name);
+			var options = { method: request.method };
+
+			if (request.body) {
+				options.headers = { 'Content-Type': 'application/json' };
+				options.body = JSON.stringify(request.body);
+			}
+
+			output.textContent = request.method + ' ' + request.url + '\nsending...';
+
+			fetch(request.url, options)
+				.then(function (response) {
+					return response.text().then(function (text) {
+						var body = '(empty body)';
+						if (text) {
+							try {
+								body = JSON.stringify(JSON.parse(text), null, 2);
+							} catch (e) {
+								body = text;
+							}
+						}
+						var head = request.method + ' ' + request.url;
+						if (options.body) {
+							head += '\n' + options.body;
+						}
+						var cssClass = response.ok ? 'status ok' : 'status err';
+						output.innerHTML = '';
+						output.appendChild(document.createTextNode(head + '\n'));
+						var status = document.createElement('span');
+						status.className = cssClass;
+						status.textContent = '-> ' + response.status + ' ' + response.statusText;
+						output.appendChild(status);
+						output.appendChild(document.createTextNode('\n' + body));
+					});
+				})
+				.catch(function (error) {
+					output.textContent = request.method + ' ' + request.url + '\nrequest failed: ' + error;
+				});
+		}
+
+		var buttons = document.querySelectorAll('button[data-call]');
+		for (var i = 0; i < buttons.length; i++) {
+			buttons[i].addEventListener('click', function () {
+				send(this.getAttribute('data-call'));
+			});
+		}
+	</script>
+</body>
+</html>

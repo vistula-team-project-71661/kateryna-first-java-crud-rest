@@ -1,0 +1,78 @@
+### First Java CRUD REST - request collection
+# Open this file in IntelliJ IDEA and use the "Run" arrow next to each request,
+# or copy the equivalent curl commands from README.md.
+# The application must be running on http://localhost:8080.
+
+### Application information
+GET http://localhost:8080/api/info
+Accept: application/json
+
+### All customers
+GET http://localhost:8080/api/customers
+Accept: application/json
+
+### Filter customers by name (first or last name, letter case ignored)
+GET http://localhost:8080/api/customers?name=Bauer
+Accept: application/json
+
+### One customer by id
+GET http://localhost:8080/api/customers/1
+Accept: application/json
+
+### A customer that does not exist -> 404 Not Found
+GET http://localhost:8080/api/customers/999
+Accept: application/json
+
+### An id that is not a number -> 400 Bad Request
+GET http://localhost:8080/api/customers/abc
+Accept: application/json
+
+### Create a customer -> 201 Created
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Grace",
+  "lastName": "Hopper",
+  "email": "grace.hopper@example.com"
+}
+
+### Create a customer with invalid data -> 400 Bad Request
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "Hopper",
+  "email": "not-an-email"
+}
+
+### Update a customer -> 200 OK
+PUT http://localhost:8080/api/customers/1
+Content-Type: application/json
+
+{
+  "firstName": "Jack",
+  "lastName": "Bauer",
+  "email": "jack.bauer@ctu.gov"
+}
+
+### Update a customer that does not exist -> 404 Not Found
+PUT http://localhost:8080/api/customers/999
+Content-Type: application/json
+
+{
+  "firstName": "Jack",
+  "lastName": "Bauer",
+  "email": "jack.bauer@ctu.gov"
+}
+
+### Delete a customer -> 204 No Content
+DELETE http://localhost:8080/api/customers/5
+
+### Delete a customer that does not exist -> 404 Not Found
+DELETE http://localhost:8080/api/customers/999
+
+### Customer statistics (contributed by the project partner)
+GET http://localhost:8080/api/customers/statistics
+Accept: application/json
