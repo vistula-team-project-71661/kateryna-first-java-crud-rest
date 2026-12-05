@@ -1,0 +1,90 @@
+Output of:  .\mvnw.cmd spring-boot:run
+Captured on 2026-12-05, Windows 11, JDK 23.
+The local project path was shortened to <project>.
+
+:: Spring Boot ::                (v4.0.8)
+
+2026-12-05T16:39:57.530+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : Starting CrudWithVaadinApplication using Java 23.0.2 with PID 22144 (C:\Users\HP\AppData\Roaming\Claude\scratch-workspaces\86265996-52c9-44c3-b81c-4cacbc2c7a4a\cb90f88d-c3b1-44d6-b07e-1559ee48a110\scratch-2026-12-05-d4abf1\First-Java-CRUD-REST\target\classes started by HP in C:\Users\HP\AppData\Roaming\Claude\scratch-workspaces\86265996-52c9-44c3-b81c-4cacbc2c7a4a\cb90f88d-c3b1-44d6-b07e-1559ee48a110\scratch-2026-12-05-d4abf1\First-Java-CRUD-REST)
+2026-12-05T16:39:57.540+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : No active profile set, falling back to 1 default profile: "default"
+2026-12-05T16:39:59.286+01:00  INFO 22144 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T16:39:59.412+01:00  INFO 22144 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 99 ms. Found 1 JPA repository interface.
+2026-12-05T16:40:00.861+01:00  INFO 22144 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-05T16:40:00.901+01:00  INFO 22144 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-05T16:40:00.902+01:00  INFO 22144 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-12-05T16:40:01.108+01:00  INFO 22144 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3422 ms
+2026-12-05T16:40:07.856+01:00  INFO 22144 --- [           main] c.v.f.s.VaadinServletContextInitializer  : Search for subclasses and classes with annotations took 6175 ms
+2026-12-05T16:40:08.170+01:00  INFO 22144 --- [           main] c.v.b.d.startup.DevModeStartupListener   : Starting dev-mode updaters in C:\Users\HP\AppData\Roaming\Claude\scratch-workspaces\86265996-52c9-44c3-b81c-4cacbc2c7a4a\cb90f88d-c3b1-44d6-b07e-1559ee48a110\scratch-2026-12-05-d4abf1\First-Java-CRUD-REST folder.
+2026-12-05T16:40:08.277+01:00  INFO 22144 --- [           main] c.v.f.s.f.s.FullDependenciesScanner      : Visited 96 classes. Took 52 ms.
+2026-12-05T16:40:08.281+01:00  INFO 22144 --- [           main] c.v.f.s.frontend.BundleValidationUtil    : Checking if a development mode bundle build is needed
+2026-12-05T16:40:08.705+01:00  INFO 22144 --- [           main] c.v.f.s.frontend.BundleValidationUtil    : A development mode bundle build is not needed
+2026-12-05T16:40:08.799+01:00  INFO 22144 --- [in-dev-server-1] c.v.f.s.frontend.TaskCopyFrontendFiles   : Copying frontend resources from jar files ...
+2026-12-05T16:40:09.055+01:00  INFO 22144 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-05T16:40:09.106+01:00  INFO 22144 --- [in-dev-server-1] c.v.f.s.frontend.TaskCopyFrontendFiles   : Visited 19 resources. Took 306 ms.
+2026-12-05T16:40:09.621+01:00  INFO 22144 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:3a3985e5-e960-43c2-b284-10459980a3bf user=SA
+2026-12-05T16:40:09.627+01:00  INFO 22144 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T16:40:09.715+01:00  INFO 22144 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-05T16:40:09.892+01:00  INFO 22144 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.24.Final
+2026-12-05T16:40:11.414+01:00  INFO 22144 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T16:40:11.654+01:00  INFO 22144 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:3a3985e5-e960-43c2-b284-10459980a3bf]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: 3A3985E5-E960-43C2-B284-10459980A3BF/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-05T16:40:14.150+01:00  INFO 22144 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T16:40:14.253+01:00  INFO 22144 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T16:40:14.482+01:00  INFO 22144 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-05T16:40:14.962+01:00  WARN 22144 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-05T16:40:15.719+01:00  INFO 22144 --- [           main] o.s.b.h.a.H2ConsoleAutoConfiguration     : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:3a3985e5-e960-43c2-b284-10459980a3bf'
+2026-12-05T16:40:16.173+01:00  INFO 22144 --- [           main] o.a.interceptor.HeartbeatInterceptor     : HeartbeatInterceptor configured with padding value 'X', client frequency 0 seconds and server frequency 60 seconds
+2026-12-05T16:40:16.254+01:00  INFO 22144 --- [           main] c.v.f.s.DefaultDeploymentConfiguration   :
+ .:::::::::::::::::::::::  WARNING  :::::::::::::::::::::::.
+::'                                                       '::
+::                                                         ::
+::                  P L E A S E   N O T E                  ::
+::                                                         ::
+::                                                         ::
+::   This is an unmaintained version of Vaadin Framework   ::
+::               with known security issues.               ::
+::                                                         ::
+::        To upgrade to a maintained version, go to        ::
+::                                                         ::
+::              https://vaadin.com/maintenance             ::
+::                                                         ::
+::                                                         ::
+::.                                                       .::
+ ':::::::::::::::::::::::  WARNING  :::::::::::::::::::::::'
+
+
+
+Vaadin is running in DEVELOPMENT mode - do not use for production deployments.
+2026-12-05T16:40:16.312+01:00  INFO 22144 --- [           main] c.vaadin.flow.spring.SpringInstantiator  : The number of beans implementing 'I18NProvider' is 0. Cannot use Spring beans for I18N, falling back to the default behavior
+2026-12-05T16:40:16.389+01:00  INFO 22144 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-05T16:40:16.399+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : Started CrudWithVaadinApplication in 20.042 seconds (process running for 21.236)
+2026-12-05T16:40:16.630+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : Customers found with findAll():
+2026-12-05T16:40:16.630+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : -------------------------------
+2026-12-05T16:40:17.022+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : Customer[id=1, firstName='Jack', lastName='Bauer', email='jack.bauer@example.com']
+2026-12-05T16:40:17.022+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : Customer[id=2, firstName='Chloe', lastName='O'Brian', email='chloe.obrian@example.com']
+2026-12-05T16:40:17.022+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : Customer[id=3, firstName='Kim', lastName='Bauer', email='kim.bauer@example.com']
+2026-12-05T16:40:17.022+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : Customer[id=4, firstName='David', lastName='Palmer', email='david.palmer@example.com']
+2026-12-05T16:40:17.022+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : Customer[id=5, firstName='Michelle', lastName='Dessler', email='michelle.dessler@example.com']
+2026-12-05T16:40:17.022+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          :
+2026-12-05T16:40:17.039+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : Customer found with findOne(1L):
+2026-12-05T16:40:17.039+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : --------------------------------
+2026-12-05T16:40:17.039+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : Customer[id=1, firstName='Jack', lastName='Bauer', email='jack.bauer@example.com']
+2026-12-05T16:40:17.040+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          :
+2026-12-05T16:40:17.040+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : Customer found with findByLastNameStartsWithIgnoreCase('Bauer'):
+2026-12-05T16:40:17.040+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : --------------------------------------------
+2026-12-05T16:40:17.708+01:00  INFO 22144 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-05T16:40:17.708+01:00  INFO 22144 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-05T16:40:17.711+01:00  INFO 22144 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-05T16:40:18.056+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : Customer[id=1, firstName='Jack', lastName='Bauer', email='jack.bauer@example.com']
+2026-12-05T16:40:18.056+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          : Customer[id=3, firstName='Kim', lastName='Bauer', email='kim.bauer@example.com']
+2026-12-05T16:40:18.056+01:00  INFO 22144 --- [           main] c.e.c.CrudWithVaadinApplication          :
+2026-12-05T16:40:18.063+01:00  INFO 22144 --- [           main] c.v.b.d.DevModeHandlerManagerImpl        : Application running at http://localhost:8080/

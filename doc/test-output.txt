@@ -1,0 +1,19 @@
+Output of:  .\mvnw.cmd clean test
+Captured on 2026-12-05, Windows 11, JDK 23.
+Only the test report lines of the Maven output are kept.
+
+[INFO]  T E S T S
+[INFO] Running com.example.crudwithvaadin.api.CustomerRestControllerTests
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.31 s -- in com.example.crudwithvaadin.api.CustomerRestControllerTests
+[INFO] Running com.example.crudwithvaadin.api.InfoControllerTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in com.example.crudwithvaadin.api.InfoControllerTests
+[INFO] Running com.example.crudwithvaadin.CrudWithVaadinApplicationTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.989 s -- in com.example.crudwithvaadin.CrudWithVaadinApplicationTests
+[INFO] Running com.example.crudwithvaadin.CustomerEditorTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.333 s -- in com.example.crudwithvaadin.CustomerEditorTests
+[INFO] Running com.example.crudwithvaadin.MainViewTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.881 s -- in com.example.crudwithvaadin.MainViewTests
+[INFO] Results:
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  38.052 s
