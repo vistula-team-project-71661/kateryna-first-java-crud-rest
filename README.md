@@ -80,10 +80,10 @@ All endpoints exchange JSON.
 
 ```json
 {
-  "id": 1,
+  "email": "jack.bauer@example.com",
   "firstName": "Jack",
-  "lastName": "Bauer",
-  "email": "jack.bauer@example.com"
+  "id": 1,
+  "lastName": "Bauer"
 }
 ```
 
@@ -179,23 +179,26 @@ Requests can also be sent by hand with:
 
 ## Documentation
 
-Screenshots are in the [`doc`](doc) directory.
+The [`doc`](doc) directory holds the screenshots and the console output. The
+screenshots of the API were taken on the `api-test.html` page of the running
+application, so every one of them shows a real request with its real status
+code and answer.
 
 | File | What it shows |
 |---|---|
-| [`01-application-running.png`](doc/01-application-running.png) | the application running locally, graphical interface |
-| [`02-startup-logs.png`](doc/02-startup-logs.png) | startup log of the running application |
-| [`03-get-all-customers.png`](doc/03-get-all-customers.png) | `GET /api/customers` |
-| [`04-get-customer-by-id.png`](doc/04-get-customer-by-id.png) | `GET /api/customers/{id}` |
-| [`05-filter-customers.png`](doc/05-filter-customers.png) | `GET /api/customers?name=Bauer` |
-| [`06-post-customer.png`](doc/06-post-customer.png) | `POST /api/customers`, `201 Created` |
-| [`07-put-customer.png`](doc/07-put-customer.png) | `PUT /api/customers/{id}`, `200 OK` |
-| [`08-delete-customer.png`](doc/08-delete-customer.png) | `DELETE /api/customers/{id}`, `204 No Content` |
-| [`09-error-404.png`](doc/09-error-404.png) | `404 Not Found` for a customer that does not exist |
-| [`10-error-400.png`](doc/10-error-400.png) | `400 Bad Request` for invalid data |
-| [`11-api-info.png`](doc/11-api-info.png) | `GET /api/info` |
-| [`12-statistics.png`](doc/12-statistics.png) | `GET /api/customers/statistics` |
-| [`13-tests-passing.png`](doc/13-tests-passing.png) | the test suite passing |
+| [`01-application-running.png`](doc/01-application-running.png) | the application running at http://localhost:8080 &mdash; the grid also shows the changes that the REST API made: `Grace Hopper` was created with `POST`, `Michelle Dessler` was deleted with `DELETE`, and the email address of `Jack Bauer` was changed with `PUT` |
+| [`02-get-all-customers.png`](doc/02-get-all-customers.png) | `GET /api/customers` &rarr; `200 OK` |
+| [`03-get-customer-by-id.png`](doc/03-get-customer-by-id.png) | `GET /api/customers/1` &rarr; `200 OK` |
+| [`04-filter-customers.png`](doc/04-filter-customers.png) | `GET /api/customers?name=Bauer` &rarr; `200 OK`, two customers |
+| [`05-post-customer.png`](doc/05-post-customer.png) | `POST /api/customers` &rarr; `201 Created` |
+| [`06-put-customer.png`](doc/06-put-customer.png) | `PUT /api/customers/1` &rarr; `200 OK` |
+| [`07-delete-customer.png`](doc/07-delete-customer.png) | `DELETE /api/customers/5` &rarr; `204 No Content` |
+| [`08-error-404.png`](doc/08-error-404.png) | `GET /api/customers/999` &rarr; `404 Not Found` |
+| [`09-error-400.png`](doc/09-error-400.png) | `POST /api/customers` with invalid data &rarr; `400 Bad Request` |
+| [`10-api-info.png`](doc/10-api-info.png) | `GET /api/info` &rarr; `200 OK` |
+| `11-statistics.png` | `GET /api/customers/statistics` &rarr; `200 OK` &mdash; added once the pull request of the project partner is merged |
+| [`startup-log.txt`](doc/startup-log.txt) | console output of the application start |
+| [`test-output.txt`](doc/test-output.txt) | console output of `mvnw clean test`: 23 tests, no failures |
 
 ## Team collaboration
 

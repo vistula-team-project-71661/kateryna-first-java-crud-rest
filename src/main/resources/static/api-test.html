@@ -92,13 +92,13 @@
 		<a href="/">http://localhost:8080/</a>.
 	</p>
 
-	<div class="card">
+	<div class="card" data-card="all">
 		<h2><span class="method">GET</span>/api/customers</h2>
 		<div class="row"><button data-call="all">Send request</button></div>
 		<pre id="out-all"></pre>
 	</div>
 
-	<div class="card">
+	<div class="card" data-card="byId">
 		<h2><span class="method">GET</span>/api/customers/{id}</h2>
 		<div class="row">
 			<input id="get-id" value="1" placeholder="id">
@@ -107,7 +107,7 @@
 		<pre id="out-byId"></pre>
 	</div>
 
-	<div class="card">
+	<div class="card" data-card="filter">
 		<h2><span class="method">GET</span>/api/customers?name=...</h2>
 		<div class="row">
 			<input id="filter-name" value="Bauer" placeholder="name">
@@ -116,7 +116,7 @@
 		<pre id="out-filter"></pre>
 	</div>
 
-	<div class="card">
+	<div class="card" data-card="create">
 		<h2><span class="method post">POST</span>/api/customers</h2>
 		<div class="row">
 			<input id="post-first" value="Grace" placeholder="first name">
@@ -127,7 +127,7 @@
 		<pre id="out-create"></pre>
 	</div>
 
-	<div class="card">
+	<div class="card" data-card="update">
 		<h2><span class="method put">PUT</span>/api/customers/{id}</h2>
 		<div class="row">
 			<input id="put-id" value="1" placeholder="id">
@@ -139,7 +139,7 @@
 		<pre id="out-update"></pre>
 	</div>
 
-	<div class="card">
+	<div class="card" data-card="remove">
 		<h2><span class="method delete">DELETE</span>/api/customers/{id}</h2>
 		<div class="row">
 			<input id="delete-id" value="5" placeholder="id">
@@ -148,31 +148,37 @@
 		<pre id="out-remove"></pre>
 	</div>
 
-	<div class="card">
+	<div class="card" data-card="info">
 		<h2><span class="method">GET</span>/api/info</h2>
 		<div class="row"><button data-call="info">Send request</button></div>
 		<pre id="out-info"></pre>
 	</div>
 
-	<div class="card">
+	<div class="card" data-card="statistics">
 		<h2><span class="method">GET</span>/api/customers/statistics</h2>
 		<div class="row"><button data-call="statistics">Send request</button></div>
 		<pre id="out-statistics"></pre>
 	</div>
 
-	<div class="card">
+	<div class="card" data-card="missing">
 		<h2><span class="method">GET</span>/api/customers/999 &mdash; error answer</h2>
 		<div class="row"><button data-call="missing">Send request</button></div>
 		<pre id="out-missing"></pre>
 	</div>
 
-	<div class="card">
+	<div class="card" data-card="invalid">
 		<h2><span class="method post">POST</span>/api/customers &mdash; invalid data</h2>
 		<div class="row"><button data-call="invalid">Send request</button></div>
 		<pre id="out-invalid"></pre>
 	</div>
 
 	<script>
+		var STATUS_TEXT = {
+			200: 'OK', 201: 'Created', 204: 'No Content',
+			400: 'Bad Request', 404: 'Not Found', 405: 'Method Not Allowed',
+			415: 'Unsupported Media Type', 500: 'Internal Server Error'
+		};
+
 		var value = function (id) {
 			return document.getElementById(id).value.trim();
 		};
@@ -254,7 +260,8 @@
 						output.appendChild(document.createTextNode(head + '\n'));
 						var status = document.createElement('span');
 						status.className = cssClass;
-						status.textContent = '-> ' + response.status + ' ' + response.statusText;
+						var statusText = response.statusText || STATUS_TEXT[response.status] || '';
+						status.textContent = '-> ' + response.status + ' ' + statusText;
 						output.appendChild(status);
 						output.appendChild(document.createTextNode('\n' + body));
 					});
@@ -269,6 +276,22 @@
 			buttons[i].addEventListener('click', function () {
 				send(this.getAttribute('data-call'));
 			});
+		}
+
+		// ?run=create sends that request as soon as the page is open, and
+		// &only=1 shows only its card. Handy for documenting single endpoints.
+		var params = new URLSearchParams(window.location.search);
+		var auto = params.get('run');
+		if (auto && requests[auto]) {
+			if (params.get('only')) {
+				var cards = document.querySelectorAll('.card');
+				for (var c = 0; c < cards.length; c++) {
+					if (cards[c].getAttribute('data-card') !== auto) {
+						cards[c].style.display = 'none';
+					}
+				}
+			}
+			send(auto);
 		}
 	</script>
 </body>
